@@ -259,6 +259,13 @@ class Llvm(CMakePackage, CudaPackage, LlvmDetection, CompilerPackage):
         description="Build OpenMP either as a runtime (with just-build Clang) "
         "or as a project (with the compiler in use)",
     )
+    # LLVM_ENABLE_PROJECTS=openmp was deprecated in LLVM 21 and is a CMake error from LLVM 23
+    # (https://github.com/llvm/llvm-project/pull/176950)
+    conflicts(
+        "openmp=project",
+        when="@23:",
+        msg="LLVM 23 removed the LLVM_ENABLE_PROJECTS=openmp build mode; use openmp=runtime",
+    )
     variant(
         "code_signing",
         default=False,
